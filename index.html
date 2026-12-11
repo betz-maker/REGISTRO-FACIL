@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="VendeFácil" />
+  <title>VendeFácil — Registro de Ventas</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #181a20;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --primary: #111827;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    header span.badge-session {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    main {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* KPI Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px;
+    }
+
+    .kpi label {
+      display: block;
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .kpi .val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .kpi.green .val { color: var(--green); }
+    .kpi.amber .val { color: var(--amber); }
+
+    /* Channel strip */
+    .channel-strip {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+
+    .ch-pill {
+      flex: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .ch-pill strong { font-weight: 700; }
+
+    /* Alert banner */
+    .expired-banner {
+      display: none;
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      color: var(--red);
+      border-radius: 14px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .expired-banner.show { display: flex; }
+
+    .expired-banner button {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Card & Form */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .section-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    input[type="text"], input[type="number"], select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 15px;
+      background: #fafafa;
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    /* Segmented buttons */
+    .pill-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .pill-btn {
+      padding: 10px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .pill-btn.tiktok.active { background: #111827; border-color: #111827; }
+    .pill-btn.whatsapp.active { background: #16a34a; border-color: #16a34a; }
+    .pill-btn.facebook.active { background: #2563eb; border-color: #2563eb; }
+
+    .pill-btn.status-apartado.active { background: var(--amber); border-color: var(--amber); }
+    .pill-btn.status-pagado.active { background: var(--green); border-color: var(--green); }
+    .pill-btn.status-enviado.active { background: var(--accent); border-color: var(--accent); }
+
+    /* Quick chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #f3f4f6;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .chip:active { transform: scale(0.96); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .btn-primary:active { opacity: 0.9; transform: scale(0.99); }
+
+    /* Orders list */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+
+    .order-card.expired {
+      border: 1.5px solid #fca5a5;
+      background: #fffafa;
+    }
+
+    .order-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .client-name {
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .channel-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 5px;
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .order-detail {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .timer-box {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 10px;
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .timer-ok {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .timer-warn {
+      background: #ffedd5;
+      color: #c2410c;
+    }
+
+    .timer-expired {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    .btn-release {
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .order-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid #f3f4f6;
+    }
+
+    .status-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+    }
+
+    .st-apartado { background: var(--amber-soft); color: var(--amber); }
+    .st-pagado { background: var(--green-soft); color: var(--green); }
+    .st-enviado { background: var(--accent-soft); color: var(--accent); }
+
+    .btn-small {
+      padding: 6px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Bottom Nav */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 30;
+    }
+
+    nav.bottom-nav button {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    nav.bottom-nav button.active {
+      color: var(--primary);
+    }
+
+    nav.bottom-nav button span.ico {
+      font-size: 19px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #111827;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VendeFácil</h1>
+  <span class="badge-session" id="sessionBadge">Hoy</span>
+</header>
+
+<div class="toast" id="toast">Listo</div>
+
+<main>
+  <!-- VISTA 1: REGISTRO -->
+  <section id="view-register" class="view active">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <label>Total vendido</label>
+        <div class="val" id="kpiTotal">Q0</div>
+      </div>
+      <div class="kpi green">
+        <label>Cobrado</label>
+        <div class="val" id="kpiPaid">Q0</div>
+      </div>
+      <div class="kpi amber">
+        <label>Apartado</label>
+        <div class="val" id="kpiPending">Q0</div>
+      </div>
+    </div>
+
+    <div class="channel-strip">
+      <div class="ch-pill"><span>🎵 TikTok</span><strong id="chTikTok">Q0</strong></div>
+      <div class="ch-pill"><span>💬 WhatsApp</span><strong id="chWhatsApp">Q0</strong></div>
+      <div class="ch-pill"><span>📘 Facebook</span><strong id="chFacebook">Q0</strong></div>
+    </div>
+
+    <div class="expired-banner" id="expiredBanner">
+      <span id="expiredBannerText">⚠️ Hay apartados vencidos (+24h)</span>
+      <button onclick="goToExpired()">Ver</button>
+    </div>
+
+    <div class="card">
+      <span class="section-label">1. ¿Dónde se vendió?</span>
+      <div class="pill-group" id="channelGroup">
+        <button type="button" class="pill-btn tiktok active" data-val="TikTok Live">🎵 TikTok</button>
+        <button type="button" class="pill-btn whatsapp" data-val="WhatsApp">💬 WhatsApp</button>
+        <button type="button" class="pill-btn facebook" data-val="Facebook">📘 Facebook</button>
+      </div>
+
+      <span class="section-label">2. Clienta y producto</span>
+      <div class="row">
+        <input type="text" id="clientInput" list="clientsList" placeholder="@usuario o nombre de clienta" autocomplete="off" />
+        <datalist id="clientsList"></datalist>
+      </div>
+
+      <div class="chips" id="quickProducts"></div>
+
+      <div class="row">
+        <input type="text" id="productInput" placeholder="Producto / descripción" style="flex: 2;" />
+        <input type="number" id="qtyInput" value="1" min="1" style="flex: 0.7; text-align: center;" />
+      </div>
+
+      <span class="section-label">3. Precio unitario (Q)</span>
+      <div class="chips">
+        <button type="button" class="chip" onclick="setPrice(25)">Q25</button>
+        <button type="button" class="chip" onclick="setPrice(50)">Q50</button>
+        <button type="button" class="chip" onclick="setPrice(75)">Q75</button>
+        <button type="button" class="chip" onclick="setPrice(100)">Q100</button>
+        <button type="button" class="chip" onclick="setPrice(150)">Q150</button>
+      </div>
+      <div class="row">
+        <input type="number" id="priceInput" placeholder="Monto en Quetzales (Q)" inputmode="decimal" style="flex: 1.2;" />
+        <select id="paymentInput" style="flex: 1;">
+          <option value="Transferencia">Transferencia</option>
+          <option value="Contra entrega">Contra entrega</option>
+          <option value="Depósito">Depósito</option>
+          <option value="Efectivo">Efectivo</option>
+        </select>
+      </div>
+
+      <span class="section-label">4. Estado del pedido</span>
+      <div class="pill-group" id="statusGroup">
+        <button type="button" class="pill-btn status-apartado active" data-val="Apartado">⏳ Apartado (24h)</button>
+        <button type="button" class="pill-btn status-pagado" data-val="Pagado">✅ Pagado</button>
+        <button type="button" class="pill-btn status-enviado" data-val="Enviado">📦 Enviado</button>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="addSale()">Guardar venta</button>
+    </div>
+  </section>
+
+  <!-- VISTA 2: PEDIDOS -->
+  <section id="view-orders" class="view">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-filter="ALL">Todos</button>
+      <button class="filter-chip" data-filter="EXPIRED">🚨 Vencidos (+24h)</button>
+      <button class="filter-chip" data-filter="Apartado">⏳ Apartados</button>
+      <button class="filter-chip" data-filter="Pagado">✅ Pagados</button>
+      <button class="filter-chip" data-filter="Enviado">📦 Enviados</button>
+      <button class="filter-chip" data-filter="TikTok Live">🎵 TikTok</button>
+      <button class="filter-chip" data-filter="WhatsApp">💬 WhatsApp</button>
+      <button class="filter-chip" data-filter="Facebook">📘 Facebook</button>
+    </div>
+
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- VISTA 3: CATÁLOGO Y RESPALDO -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <span class="section-label">Productos rápidos</span>
+      <div class="row">
+        <input type="text" id="newProdName" placeholder="Ej. Blusa, Set accesorios..." />
+        <input type="number" id="newProdPrice" placeholder="Q" style="max-width: 90px;" />
+        <button class="btn-small" onclick="addQuickProduct()" style="background: var(--primary); color: #fff;">+</button>
+      </div>
+      <div class="chips" id="manageProductsList"></div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">Respaldo y datos</span>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
+        Descarga tus ventas en formato compatible con Excel o inicia un nuevo turno en limpio.
+      </p>
+      <div class="row">
+        <button class="btn-small" style="flex:1; padding: 12px;" onclick="exportCSV()">📥 Descargar Excel (CSV)</button>
+        <button class="btn-small" style="flex:1; padding: 12px; color: var(--red);" onclick="clearAllSales()">🗑️ Limpiar ventas</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="active" onclick="switchView('register', this)">
+    <span class="ico">➕</span>
+    <span>Registrar</span>
+  </button>
+  <button onclick="switchView('orders', this)">
+    <span class="ico">📋</span>
+    <span>Pedidos</span>
+  </button>
+  <button onclick="switchView('settings', this)">
+    <span class="ico">⚙️</span>
+    <span>Catálogo</span>
+  </button>
+</nav>
+
+<script>
+  const HOLD_DURATION_MS = 24 * 60 * 60 * 1000; // 24 horas en milisegundos
+
+  let sales = JSON.parse(localStorage.getItem('vf_sales_v2') || '[]');
+  let quickProducts = JSON.parse(localStorage.getItem('vf_products_v2') || JSON.stringify([
+    { name: 'Blusa', price: 75 },
+    { name: 'Set accesorios', price: 50 },
+    { name: 'Vestido', price: 125 },
+    { name: 'Bolso', price: 100 }
+  ]));
+
+  let selectedChannel = 'TikTok Live';
+  let selectedStatus = 'Apartado';
+  let currentFilter = 'ALL';
+
+  function saveState() {
+    localStorage.setItem('vf_sales_v2', JSON.stringify(sales));
+    localStorage.setItem('vf_products_v2', JSON.stringify(quickProducts));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+
+  // Pill selectors
+  document.querySelectorAll('#channelGroup .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#channelGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedChannel = btn.dataset.val;
+    });
+  });
+
+  document.querySelectorAll('#statusGroup .pill-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#statusGroup .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedStatus = btn.dataset.val;
+    });
+  });
+
+  document.querySelectorAll('#filterBar .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#filterBar .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      renderOrders();
+    });
+  });
+
+  function switchView(name, btnEl) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + name).classList.add('active');
+    document.querySelectorAll('nav.bottom-nav button').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    renderAll();
+  }
+
+  function goToExpired() {
+    currentFilter = 'EXPIRED';
+    document.querySelectorAll('#filterBar .filter-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.filter === 'EXPIRED');
+    });
+    const ordersBtn = document.querySelectorAll('nav.bottom-nav button')[1];
+    switchView('orders', ordersBtn);
+  }
+
+  function setPrice(val) {
+    document.getElementById('priceInput').value = val;
+  }
+
+  function addSale() {
+    const client = document.getElementById('clientInput').value.trim() || 'Clienta sin nombre';
+    const product = document.getElementById('productInput').value.trim() || 'Artículo';
+    const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value) || 1);
+    const price = parseFloat(document.getElementById('priceInput').value);
+    const payment = document.getElementById('paymentInput').value;
+
+    if (isNaN(price) || price <= 0) {
+      showToast('Ingresa un precio válido en Quetzales');
+      return;
+    }
+
+    const now = Date.now();
+    const sale = {
+      id: now,
+      client,
+      product,
+      qty,
+      price,
+      total: qty * price,
+      channel: selectedChannel,
+      payment,
+      status: selectedStatus,
+      createdAt: now,
+      holdExpiresAt: selectedStatus === 'Apartado' ? now + HOLD_DURATION_MS : null
+    };
+
+    sales.unshift(sale);
+    saveState();
+
+    document.getElementById('productInput').value = '';
+    document.getElementById('qtyInput').value = '1';
+    document.getElementById('priceInput').value = '';
+
+    showToast(`Guardado: ${client} · Q${sale.total}`);
+    renderAll();
+  }
+
+  function getHoldInfo(sale) {
+    if (sale.status !== 'Apartado') return null;
+    const expires = sale.holdExpiresAt || (sale.createdAt + HOLD_DURATION_MS);
+    const remaining = expires - Date.now();
+    if (remaining <= 0) {
+      return { expired: true, text: '🚨 24h vencidas · Ya puedes liberar' };
+    }
+    const totalMins = Math.floor(remaining / 60000);
+    const hrs = Math.floor(totalMins / 60);
+    const mins = totalMins % 60;
+    const warn = hrs < 4;
+    return {
+      expired: false,
+      warn,
+      text: `⏳ Quedan ${hrs}h ${mins}m para completar compra`
+    };
+  }
+
+  function cycleStatus(id) {
+    const s = sales.find(item => item.id === id);
+    if (!s) return;
+    const order = ['Apartado', 'Pagado', 'Enviado'];
+    const next = order[(order.indexOf(s.status) + 1) % order.length];
+    s.status = next;
+    if (next === 'Apartado') {
+      s.holdExpiresAt = Date.now() + HOLD_DURATION_MS;
+    } else {
+      s.holdExpiresAt = null;
+    }
+    saveState();
+    renderAll();
+    showToast(`Estado: ${next}`);
+  }
+
+  function releaseSale(id) {
+    const s = sales.find(item => item.id === id);
+    if (!s) return;
+    if (confirm(`¿Liberar el apartado de ${s.client} (${s.product}) y sacarlo de la lista?`)) {
+      sales = sales.filter(item => item.id !== id);
+      saveState();
+      renderAll();
+      showToast('Producto liberado');
+    }
+  }
+
+  function copyClientMessage(clientName) {
+    const clientItems = sales.filter(s => s.client.toLowerCase() === clientName.toLowerCase());
+    const grandTotal = clientItems.reduce((sum, i) => sum + i.total, 0);
+    const lines = clientItems.map(i => `• ${i.qty}x ${i.product} (${i.channel}) — Q${i.total}`).join('\n');
+    const msg = `¡Hola ${clientName}! ✨ Aquí está el resumen de tu pedido:\n\n${lines}\n\nTotal: Q${grandTotal}\nRecuerda que los apartados se mantienen por 24 horas. ¡Quedo atenta para coordinar tu pago y envío! 💖`;
+
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast('Mensaje copiado para enviar');
+    }).catch(() => {
+      alert(msg);
+    });
+  }
+
+  function renderKPIs() {
+    let total = 0, paid = 0, pending = 0;
+    let tt = 0, wa = 0, fb = 0;
+    let expiredCount = 0;
+
+    sales.forEach(s => {
+      total += s.total;
+      if (s.status === 'Apartado') {
+        pending += s.total;
+        const hold = getHoldInfo(s);
+        if (hold && hold.expired) expiredCount++;
+      } else {
+        paid += s.total;
+      }
+
+      if (s.channel === 'TikTok Live') tt += s.total;
+      if (s.channel === 'WhatsApp') wa += s.total;
+      if (s.channel === 'Facebook') fb += s.total;
+    });
+
+    document.getElementById('kpiTotal').textContent = `Q${total}`;
+    document.getElementById('kpiPaid').textContent = `Q${paid}`;
+    document.getElementById('kpiPending').textContent = `Q${pending}`;
+    document.getElementById('chTikTok').textContent = `Q${tt}`;
+    document.getElementById('chWhatsApp').textContent = `Q${wa}`;
+    document.getElementById('chFacebook').textContent = `Q${fb}`;
+
+    const banner = document.getElementById('expiredBanner');
+    if (expiredCount > 0) {
+      banner.classList.add('show');
+      document.getElementById('expiredBannerText').textContent =
+        `🚨 ${expiredCount} apartado${expiredCount > 1 ? 's' : ''} vencido${expiredCount > 1 ? 's' : ''} (+24h)`;
+    } else {
+      banner.classList.remove('show');
+    }
+
+    // Update datalist
+    const uniqueClients = [...new Set(sales.map(s => s.client))];
+    document.getElementById('clientsList').innerHTML = uniqueClients
+      .map(c => `<option value="${c}">`).join('');
+  }
+
+  function renderOrders() {
+    const container = document.getElementById('ordersList');
+    const filtered = sales.filter(s => {
+      if (currentFilter === 'ALL') return true;
+      if (currentFilter === 'EXPIRED') {
+        const h = getHoldInfo(s);
+        return h && h.expired;
+      }
+      return s.status === currentFilter || s.channel === currentFilter;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No hay pedidos en esta vista.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(s => {
+      const hold = getHoldInfo(s);
+      const stClass = s.status === 'Apartado' ? 'st-apartado' : (s.status === 'Pagado' ? 'st-pagado' : 'st-enviado');
+      let timerHTML = '';
+
+      if (hold) {
+        const tClass = hold.expired ? 'timer-expired' : (hold.warn ? 'timer-warn' : 'timer-ok');
+        timerHTML = `
+          <div class="timer-box ${tClass}">
+            <span>${hold.text}</span>
+            ${hold.expired ? `<button class="btn-release" onclick="releaseSale(${s.id})">Liberar</button>` : ''}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="order-card ${hold && hold.expired ? 'expired' : ''}">
+          <div class="order-top">
+            <div>
+              <span class="client-name">${s.client}</span>
+              <span class="channel-tag">${s.channel}</span>
+            </div>
+            <strong style="font-size:16px;">Q${s.total}</strong>
+          </div>
+          <div class="order-detail">${s.qty}x ${s.product} · ${s.payment}</div>
+          ${timerHTML}
+          <div class="order-actions">
+            <button class="status-pill ${stClass}" onclick="cycleStatus(${s.id})">${s.status} ↻</button>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-small" onclick="copyClientMessage('${s.client.replace(/'/g, "\'")}')">📋 Copiar cobro</button>
+              <button class="btn-small" style="color:var(--red);" onclick="releaseSale(${s.id})">✕</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderProducts() {
+    const qContainer = document.getElementById('quickProducts');
+    qContainer.innerHTML = quickProducts.map(p => `
+      <button type="button" class="chip" onclick="selectQuickProd('${p.name.replace(/'/g, "\'")}', ${p.price})">
+        ${p.name} · Q${p.price}
+      </button>
+    `).join('');
+
+    const mContainer = document.getElementById('manageProductsList');
+    mContainer.innerHTML = quickProducts.map((p, idx) => `
+      <span class="chip" onclick="removeQuickProd(${idx})">${p.name} (Q${p.price}) ✕</span>
+    `).join('');
+  }
+
+  function selectQuickProd(name, price) {
+    document.getElementById('productInput').value = name;
+    document.getElementById('priceInput').value = price;
+  }
+
+  function addQuickProduct() {
+    const name = document.getElementById('newProdName').value.trim();
+    const price = parseFloat(document.getElementById('newProdPrice').value);
+    if (!name || isNaN(price) || price <= 0) {
+      showToast('Escribe nombre y precio en Q');
+      return;
+    }
+    quickProducts.push({ name, price });
+    saveState();
+    document.getElementById('newProdName').value = '';
+    document.getElementById('newProdPrice').value = '';
+    renderProducts();
+    showToast('Producto agregado');
+  }
+
+  function removeQuickProd(idx) {
+    quickProducts.splice(idx, 1);
+    saveState();
+    renderProducts();
+  }
+
+  function exportCSV() {
+    if (sales.length === 0) {
+      showToast('No hay ventas para exportar');
+      return;
+    }
+    const headers = ['Fecha', 'Canal', 'Clienta', 'Producto', 'Cantidad', 'Precio_Q', 'Total_Q', 'Pago', 'Estado'];
+    const rows = sales.map(s => [
+      new Date(s.createdAt).toLocaleString('es-GT'),
+      s.channel,
+      `"${s.client.replace(/"/g, '""')}"`,
+      `"${s.product.replace(/"/g, '""')}"`,
+      s.qty,
+      s.price,
+      s.total,
+      s.payment,
+      s.status
+    ]);
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `VendeFacil_${new Date().toISOString().slice(0,10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function clearAllSales() {
+    if (confirm('¿Seguro que quieres borrar todas las ventas guardadas? Descarga el Excel primero si quieres respaldo.')) {
+      sales = [];
+      saveState();
+      renderAll();
+      showToast('Registros limpios');
+    }
+  }
+
+  function renderAll() {
+    renderKPIs();
+    renderOrders();
+    renderProducts();
+  }
+
+  // Actualizar relojes cada minuto
+  setInterval(() => {
+    renderKPIs();
+    if (document.getElementById('view-orders').classList.contains('active')) {
+      renderOrders();
+    }
+  }, 60000);
+
+  renderAll();
+</script>
+</body>
+</html>
