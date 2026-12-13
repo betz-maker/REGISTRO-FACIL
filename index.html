@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="VendeFácil" />
-  <title>VendeFácil — Registro de Ventas</title>
+  <title>VendeFácil — Registro de Ventas | NOVARIS</title>
   <style>
     :root {
       --bg: #f6f7fb;
@@ -36,21 +36,28 @@
       margin: 0;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding-bottom: 96px;
     }
 
     header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     header h1 {
@@ -60,17 +67,44 @@
       letter-spacing: -0.3px;
     }
 
+    .brand-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: #6b7280;
+      background: #f3f4f6;
+      padding: 3px 7px;
+      border-radius: 6px;
+    }
+
     header span.badge-session {
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 700;
       background: var(--accent-soft);
       color: var(--accent);
       padding: 5px 10px;
       border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    header span.badge-session.trial-warn {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    header span.badge-session.trial-expired {
+      background: var(--red-soft);
+      color: var(--red);
+    }
+
+    header span.badge-session.licensed {
+      background: var(--green-soft);
+      color: var(--green);
     }
 
     main {
-      max-width: 540px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 14px;
     }
@@ -82,6 +116,13 @@
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -106,8 +147,16 @@
       font-weight: 800;
     }
 
+    .kpi .sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
     .kpi.green .val { color: var(--green); }
     .kpi.amber .val { color: var(--amber); }
+    .kpi.red .val { color: var(--red); }
+    .kpi.accent .val { color: var(--accent); }
 
     /* Channel strip */
     .channel-strip {
@@ -132,7 +181,7 @@
 
     .ch-pill strong { font-weight: 700; }
 
-    /* Alert banner */
+    /* Alert banners */
     .expired-banner {
       display: none;
       background: var(--red-soft);
@@ -159,6 +208,90 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Credit Alert Card */
+    .credit-alert-card {
+      background: var(--card);
+      border: 1.5px solid #fde68a;
+      border-radius: 15px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .credit-alert-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .credit-alert-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--amber);
+    }
+
+    .credit-alert-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ca-item {
+      background: #fafafa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+
+    .ca-item:active { transform: scale(0.98); }
+
+    .ca-item .ca-label {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+      display: block;
+    }
+
+    .ca-item .ca-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .ca-item.due-today { background: var(--amber-soft); border-color: #fde68a; }
+    .ca-item.due-today .ca-val { color: var(--amber); }
+    .ca-item.overdue { background: var(--red-soft); border-color: #fecaca; }
+    .ca-item.overdue .ca-val { color: var(--red); }
+
+    /* Trial & License Banners */
+    .trial-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .trial-box.warn {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+    }
+
+    .trial-box.locked {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      flex-direction: column;
+      align-items: stretch;
     }
 
     /* Card & Form */
@@ -180,15 +313,27 @@
       margin-bottom: 8px;
     }
 
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
     .row {
       display: flex;
       gap: 8px;
       margin-bottom: 12px;
     }
 
-    input[type="text"], input[type="number"], select {
+    .col {
+      flex: 1;
+    }
+
+    input[type="text"], input[type="number"], input[type="date"], textarea, select {
       width: 100%;
-      padding: 12px;
+      padding: 11px 12px;
       border: 1.5px solid var(--border);
       border-radius: 12px;
       font-size: 15px;
@@ -197,7 +342,12 @@
       outline: none;
     }
 
-    input:focus, select:focus {
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    input:focus, textarea:focus, select:focus {
       border-color: var(--accent);
       background: #fff;
     }
@@ -265,15 +415,17 @@
       border: none;
       background: var(--primary);
       color: #fff;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       cursor: pointer;
       margin-top: 4px;
     }
 
     .btn-primary:active { opacity: 0.9; transform: scale(0.99); }
+    .btn-primary.green { background: var(--green); }
+    .btn-primary.accent { background: var(--accent); }
 
-    /* Orders list */
+    /* Orders & Credits list */
     .filter-bar {
       display: flex;
       gap: 6px;
@@ -313,11 +465,17 @@
       background: #fffafa;
     }
 
+    .order-card.due-today-card {
+      border: 1.5px solid #fcd34d;
+      background: #fffdf5;
+    }
+
     .order-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       margin-bottom: 6px;
+      gap: 8px;
     }
 
     .client-name {
@@ -340,6 +498,31 @@
       font-size: 13px;
       color: var(--muted);
       margin-bottom: 8px;
+      line-height: 1.4;
+    }
+
+    .credit-progress {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .credit-progress span {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .credit-progress strong {
+      font-size: 13px;
+      font-weight: 800;
     }
 
     .timer-box {
@@ -354,20 +537,9 @@
       gap: 8px;
     }
 
-    .timer-ok {
-      background: var(--amber-soft);
-      color: var(--amber);
-    }
-
-    .timer-warn {
-      background: #ffedd5;
-      color: #c2410c;
-    }
-
-    .timer-expired {
-      background: var(--red-soft);
-      color: var(--red);
-    }
+    .timer-ok { background: var(--amber-soft); color: var(--amber); }
+    .timer-warn { background: #ffedd5; color: #c2410c; }
+    .timer-expired { background: var(--red-soft); color: var(--red); }
 
     .btn-release {
       background: var(--red);
@@ -385,23 +557,26 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       padding-top: 8px;
       border-top: 1px solid #f3f4f6;
     }
 
     .status-pill {
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       border: none;
       cursor: pointer;
     }
 
-    .st-apartado { background: var(--amber-soft); color: var(--amber); }
+    .st-apartado, .st-pendiente { background: var(--amber-soft); color: var(--amber); }
+    .st-parcial { background: var(--accent-soft); color: var(--accent); }
     .st-pagado { background: var(--green-soft); color: var(--green); }
     .st-enviado { background: var(--accent-soft); color: var(--accent); }
+    .st-vencido { background: var(--red-soft); color: var(--red); }
 
     .btn-small {
       padding: 6px 10px;
@@ -414,18 +589,94 @@
       color: var(--text);
     }
 
-    /* Bottom Nav */
+    .btn-small:active { transform: scale(0.97); }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.55);
+      z-index: 60;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-sheet {
+      background: #fff;
+      width: 100%;
+      max-width: 520px;
+      border-radius: 20px;
+      padding: 18px;
+      max-height: 86vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .payment-history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+
+    /* Weekly comparison box */
+    .insight-box {
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .insight-up { background: var(--green-soft); color: var(--green); border: 1px solid #a7f3d0; }
+    .insight-down { background: var(--amber-soft); color: var(--amber); border: 1px solid #fde68a; }
+    .insight-neutral { background: var(--accent-soft); color: var(--accent); border: 1px solid #bfdbfe; }
+
+    .top-prod-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 13px;
+    }
+
+    .top-prod-row:last-child { border-bottom: none; }
+
+    /* Bottom Nav (5 tabs) */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.96);
+      background: rgba(255, 255, 255, 0.97);
       backdrop-filter: blur(12px);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
       z-index: 30;
     }
 
@@ -435,11 +686,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      font-size: 11px;
+      gap: 2px;
+      font-size: 10px;
       font-weight: 700;
       color: var(--muted);
       cursor: pointer;
+      padding: 2px 0;
     }
 
     nav.bottom-nav button.active {
@@ -447,7 +699,7 @@
     }
 
     nav.bottom-nav button span.ico {
-      font-size: 19px;
+      font-size: 18px;
     }
 
     .toast {
@@ -461,10 +713,12 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      z-index: 50;
+      z-index: 80;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s;
+      max-width: 90%;
+      text-align: center;
     }
 
     .toast.show { opacity: 1; }
@@ -473,13 +727,19 @@
 <body>
 
 <header>
-  <h1>VendeFácil</h1>
-  <span class="badge-session" id="sessionBadge">Hoy</span>
+  <div class="header-left">
+    <h1>VendeFácil</h1>
+    <span class="brand-tag">NOVARIS</span>
+  </div>
+  <span class="badge-session" id="licenseBadge" onclick="switchView('settings', document.querySelectorAll('nav.bottom-nav button')[4])">Sin activar</span>
 </header>
 
 <div class="toast" id="toast">Listo</div>
 
 <main>
+  <!-- BANNER DE ESTADO DE PRUEBA / LICENCIA -->
+  <div id="trialBannerContainer"></div>
+
   <!-- VISTA 1: REGISTRO -->
   <section id="view-register" class="view active">
     <div class="kpi-grid">
@@ -488,11 +748,11 @@
         <div class="val" id="kpiTotal">Q0</div>
       </div>
       <div class="kpi green">
-        <label>Cobrado</label>
+        <label>Cobrado real</label>
         <div class="val" id="kpiPaid">Q0</div>
       </div>
       <div class="kpi amber">
-        <label>Apartado</label>
+        <label>Por cobrar</label>
         <div class="val" id="kpiPending">Q0</div>
       </div>
     </div>
@@ -501,6 +761,32 @@
       <div class="ch-pill"><span>🎵 TikTok</span><strong id="chTikTok">Q0</strong></div>
       <div class="ch-pill"><span>💬 WhatsApp</span><strong id="chWhatsApp">Q0</strong></div>
       <div class="ch-pill"><span>📘 Facebook</span><strong id="chFacebook">Q0</strong></div>
+    </div>
+
+    <!-- ALERTAS DE COBRO DE CRÉDITOS -->
+    <div class="credit-alert-card" id="creditAlertCard" style="display:none;">
+      <div class="credit-alert-header">
+        <span class="credit-alert-title">💳 Alertas de cobro (Créditos)</span>
+        <button class="btn-small" onclick="switchView('credits', document.querySelectorAll('nav.bottom-nav button')[2])">Ver todos</button>
+      </div>
+      <div class="credit-alert-grid">
+        <div class="ca-item due-today" onclick="goToCreditFilter('TODAY')">
+          <span class="ca-label">Vencen hoy (<span id="caTodayCount">0</span>)</span>
+          <span class="ca-val" id="caTodayAmount">Q0</span>
+        </div>
+        <div class="ca-item overdue" onclick="goToCreditFilter('Vencido')">
+          <span class="ca-label">Vencidos (<span id="caOverdueCount">0</span>)</span>
+          <span class="ca-val" id="caOverdueAmount">Q0</span>
+        </div>
+        <div class="ca-item" onclick="goToCreditFilter('UPCOMING')">
+          <span class="ca-label">Próximos 3 días</span>
+          <span class="ca-val" id="caUpcomingCount">0 créditos</span>
+        </div>
+        <div class="ca-item" onclick="goToCreditFilter('OPEN')">
+          <span class="ca-label">Total pendiente</span>
+          <span class="ca-val" id="caTotalPending">Q0</span>
+        </div>
+      </div>
     </div>
 
     <div class="expired-banner" id="expiredBanner">
@@ -574,8 +860,181 @@
     <div id="ordersList"></div>
   </section>
 
-  <!-- VISTA 3: CATÁLOGO Y RESPALDO -->
+  <!-- VISTA 3: CRÉDITOS -->
+  <section id="view-credits" class="view">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <label>Total fiado</label>
+        <div class="val" id="crKpiTotal">Q0</div>
+      </div>
+      <div class="kpi green">
+        <label>Abonado</label>
+        <div class="val" id="crKpiPaid">Q0</div>
+      </div>
+      <div class="kpi red">
+        <label>Saldo pendiente</label>
+        <div class="val" id="crKpiBalance">Q0</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <span class="section-label" style="margin:0;">Nuevo crédito / Venta fiada</span>
+        <button type="button" class="btn-small" id="toggleCreditFormBtn" onclick="toggleCreditForm()">+ Registrar crédito</button>
+      </div>
+
+      <div id="creditFormBox" style="display:none;">
+        <div class="row">
+          <div class="col">
+            <label class="field-label">Nombre de la clienta *</label>
+            <input type="text" id="crClientInput" list="clientsList" placeholder="Ej. María López" />
+          </div>
+        </div>
+        <div class="row">
+          <div style="flex:2;">
+            <label class="field-label">Producto(s) *</label>
+            <input type="text" id="crProductInput" placeholder="Ej. Vestido + Cartera" />
+          </div>
+          <div style="flex:0.8;">
+            <label class="field-label">Cant.</label>
+            <input type="number" id="crQtyInput" value="1" min="1" style="text-align:center;" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label class="field-label">Monto total venta (Q) *</label>
+            <input type="number" id="crAmountInput" placeholder="Ej. 500" inputmode="decimal" />
+          </div>
+          <div class="col">
+            <label class="field-label">Abono inicial (Q)</label>
+            <input type="number" id="crInitialPayInput" placeholder="0 (opcional)" inputmode="decimal" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label class="field-label">Fecha de venta *</label>
+            <input type="date" id="crSaleDateInput" />
+          </div>
+          <div class="col">
+            <label class="field-label">Fecha acordada de pago *</label>
+            <input type="date" id="crDueDateInput" />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col">
+            <label class="field-label">Observaciones (opcional)</label>
+            <input type="text" id="crNotesInput" placeholder="Ej. Paga en quincena..." />
+          </div>
+        </div>
+        <button type="button" class="btn-primary" onclick="addCredit()">Guardar crédito</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-bottom:8px;">
+      <input type="text" id="creditSearchInput" placeholder="🔍 Buscar clienta o producto..." oninput="renderCredits()" />
+    </div>
+
+    <div class="filter-bar" id="creditFilterBar">
+      <button class="filter-chip active" data-cfilter="ALL">Todos</button>
+      <button class="filter-chip" data-cfilter="OPEN">Por cobrar</button>
+      <button class="filter-chip" data-cfilter="TODAY">📅 Vencen hoy</button>
+      <button class="filter-chip" data-cfilter="UPCOMING">⏳ Próximos</button>
+      <button class="filter-chip" data-cfilter="Vencido">🚨 Vencidos</button>
+      <button class="filter-chip" data-cfilter="Pendiente">Pendientes</button>
+      <button class="filter-chip" data-cfilter="Abono parcial">Abono parcial</button>
+      <button class="filter-chip" data-cfilter="Pagado">✅ Pagados</button>
+    </div>
+
+    <div id="creditsList"></div>
+  </section>
+
+  <!-- VISTA 4: RESUMEN SEMANAL -->
+  <section id="view-weekly" class="view">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <div>
+          <span class="section-label" style="margin:0;">Resumen Semanal (Lun - Dom)</span>
+          <div id="weeklyRangeLabel" style="font-size:13px; font-weight:700; color:var(--text); margin-top:2px;">Semana actual</div>
+        </div>
+        <select id="weekSelector" style="width:auto; padding:8px 10px; font-size:13px;" onchange="renderWeeklySummary()">
+          <option value="0">Esta semana</option>
+          <option value="1">Semana pasada</option>
+        </select>
+      </div>
+
+      <div id="weeklyInsightBox" class="insight-box insight-neutral">
+        Cargando análisis semanal...
+      </div>
+
+      <div class="kpi-grid-2">
+        <div class="kpi">
+          <label>Total vendido</label>
+          <div class="val" id="wkTotalSold">Q0</div>
+          <div class="sub" id="wkOrdersCount">0 pedidos</div>
+        </div>
+        <div class="kpi green">
+          <label>Dinero cobrado real</label>
+          <div class="val" id="wkCashCollected">Q0</div>
+          <div class="sub">Ventas pagadas + abonos</div>
+        </div>
+        <div class="kpi amber">
+          <label>Pendiente de cobro</label>
+          <div class="val" id="wkPendingAmount">Q0</div>
+          <div class="sub">Apartados + saldo créditos</div>
+        </div>
+        <div class="kpi accent">
+          <label>Créditos registrados</label>
+          <div class="val" id="wkCreditsCount">0</div>
+          <div class="sub" id="wkCreditsTotal">Q0 en créditos</div>
+        </div>
+      </div>
+
+      <div class="card" style="background:#f9fafb; margin-bottom:0;">
+        <span class="section-label">Comparación vs. semana anterior</span>
+        <div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+          <span style="color:var(--muted);">Semana anterior:</span>
+          <strong id="wkPrevSold">Q0</strong>
+        </div>
+        <div style="display:flex; justify-content:space-between; font-size:13px;">
+          <span style="color:var(--muted);">Diferencia:</span>
+          <strong id="wkDiffLabel">Q0 (0%)</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="section-label">🏆 Productos más vendidos (Unidades)</span>
+      <div id="wkTopProducts"></div>
+    </div>
+  </section>
+
+  <!-- VISTA 5: CATÁLOGO, LICENCIA Y RESPALDO -->
   <section id="view-settings" class="view">
+    <!-- MÓDULO DE LICENCIA Y PRUEBA GRATUITA -->
+    <div class="card" id="licenseCard">
+      <span class="section-label">Licencia VendeFácil · NOVARIS</span>
+      <div id="licenseStatusArea" style="margin-bottom:12px;"></div>
+
+      <div id="activateLicenseBox">
+        <label class="field-label">¿Ya compraste tu licencia permanente (Q149 pago único)?</label>
+        <div class="row" style="margin-bottom:8px;">
+          <input type="text" id="licenseKeyInput" placeholder="Ingresa tu código de licencia" style="text-transform:uppercase;" />
+          <button type="button" class="btn-small" id="validateLicenseBtn" onclick="validateLicense()" style="background:var(--primary); color:#fff; padding:0 14px;">Activar</button>
+        </div>
+
+        <details style="margin-top:8px; font-size:12px; color:var(--muted);">
+          <summary style="cursor:pointer; font-weight:700;">Configurar servidor de validación NOVARIS (Apps Script)</summary>
+          <div style="margin-top:8px;">
+            <p style="margin:0 0 6px 0;">Pega aquí la URL de aplicación web de Google Apps Script configurada por NOVARIS:</p>
+            <div class="row" style="margin-bottom:4px;">
+              <input type="text" id="licenseApiUrlInput" placeholder="https://script.google.com/macros/s/.../exec" style="font-size:12px;" />
+              <button type="button" class="btn-small" onclick="saveLicenseApiUrl()">Guardar URL</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+
     <div class="card">
       <span class="section-label">Productos rápidos</span>
       <div class="row">
@@ -589,15 +1048,30 @@
     <div class="card">
       <span class="section-label">Respaldo y datos</span>
       <p style="font-size: 13px; color: var(--muted); margin-top: 0;">
-        Descarga tus ventas en formato compatible con Excel o inicia un nuevo turno en limpio.
+        Descarga tus ventas y créditos en formato compatible con Excel o respalda toda tu información en un archivo seguro.
       </p>
       <div class="row">
-        <button class="btn-small" style="flex:1; padding: 12px;" onclick="exportCSV()">📥 Descargar Excel (CSV)</button>
-        <button class="btn-small" style="flex:1; padding: 12px; color: var(--red);" onclick="clearAllSales()">🗑️ Limpiar ventas</button>
+        <button class="btn-small" style="flex:1; padding: 11px;" onclick="exportCSV()">📥 Excel Ventas (CSV)</button>
+        <button class="btn-small" style="flex:1; padding: 11px;" onclick="exportCreditsCSV()">📥 Excel Créditos (CSV)</button>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button class="btn-small" style="flex:1; padding: 11px;" onclick="exportFullBackup()">💾 Respaldo Completo (.JSON)</button>
+        <button class="btn-small" style="flex:1; padding: 11px; color: var(--red);" onclick="clearAllSales()">🗑️ Limpiar ventas</button>
       </div>
     </div>
   </section>
 </main>
+
+<!-- MODAL PARA ABONOS Y DETALLE DE CRÉDITO -->
+<div class="modal-backdrop" id="creditModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <h3 id="modalCreditTitle">Detalle de crédito</h3>
+      <button class="btn-small" onclick="closeCreditModal()">✕ Cerrar</button>
+    </div>
+    <div id="modalCreditBody"></div>
+  </div>
+</div>
 
 <nav class="bottom-nav">
   <button class="active" onclick="switchView('register', this)">
@@ -608,40 +1082,357 @@
     <span class="ico">📋</span>
     <span>Pedidos</span>
   </button>
+  <button onclick="switchView('credits', this)">
+    <span class="ico">💳</span>
+    <span>Créditos</span>
+  </button>
+  <button onclick="switchView('weekly', this)">
+    <span class="ico">📊</span>
+    <span>Resumen</span>
+  </button>
   <button onclick="switchView('settings', this)">
     <span class="ico">⚙️</span>
-    <span>Catálogo</span>
+    <span>Más</span>
   </button>
 </nav>
 
 <script>
-  const HOLD_DURATION_MS = 24 * 60 * 60 * 1000; // 24 horas en milisegundos
+  const HOLD_DURATION_MS = 24 * 60 * 60 * 1000; // 24 horas
+  const TRIAL_DURATION_MS = 72 * 60 * 60 * 1000; // 72 horas exactas
 
-  let sales = JSON.parse(localStorage.getItem('vf_sales_v2') || '[]');
-  let quickProducts = JSON.parse(localStorage.getItem('vf_products_v2') || JSON.stringify([
-    { name: 'Blusa', price: 75 },
-    { name: 'Set accesorios', price: 50 },
-    { name: 'Vestido', price: 125 },
-    { name: 'Bolso', price: 100 }
-  ]));
+  // ==========================================
+  // 1. CONSERVACIÓN Y MIGRACIÓN SEGURA DE DATOS
+  // ==========================================
+  let sales = [];
+  let credits = [];
+  let quickProducts = [];
+  let licenseState = {
+    trialStartedAt: null,
+    licenseActive: false,
+    licenseCode: '',
+    licenseType: '',
+    activatedAt: '',
+    lastVerifiedAt: '',
+    apiUrl: ''
+  };
+
+  function initStorageSafe() {
+    try {
+      const rawSales = localStorage.getItem('vf_sales_v2');
+      sales = rawSales ? JSON.parse(rawSales) : [];
+      if (!Array.isArray(sales)) sales = [];
+    } catch (e) {
+      sales = [];
+    }
+
+    try {
+      const rawCredits = localStorage.getItem('vf_credits_v1');
+      credits = rawCredits ? JSON.parse(rawCredits) : [];
+      if (!Array.isArray(credits)) credits = [];
+    } catch (e) {
+      credits = [];
+    }
+
+    try {
+      const rawProds = localStorage.getItem('vf_products_v2');
+      quickProducts = rawProds ? JSON.parse(rawProds) : [
+        { name: 'Blusa', price: 75 },
+        { name: 'Set accesorios', price: 50 },
+        { name: 'Vestido', price: 125 },
+        { name: 'Bolso', price: 100 }
+      ];
+      if (!Array.isArray(quickProducts)) quickProducts = [];
+    } catch (e) {
+      quickProducts = [];
+    }
+
+    try {
+      const rawLic = localStorage.getItem('vf_license_v1');
+      if (rawLic) {
+        const parsed = JSON.parse(rawLic);
+        licenseState = Object.assign({}, licenseState, parsed);
+      }
+    } catch (e) {}
+
+    // Migración segura de registros antiguos sin sobrescribir ni duplicar
+    let migrated = false;
+    sales.forEach(s => {
+      if (!s.createdAt) {
+        s.createdAt = s.id || Date.now();
+        migrated = true;
+      }
+    });
+    credits.forEach(c => {
+      if (!Array.isArray(c.payments)) {
+        c.payments = [];
+        migrated = true;
+      }
+    });
+    if (migrated) saveState();
+  }
+
+  function saveState() {
+    localStorage.setItem('vf_sales_v2', JSON.stringify(sales));
+    localStorage.setItem('vf_credits_v1', JSON.stringify(credits));
+    localStorage.setItem('vf_products_v2', JSON.stringify(quickProducts));
+    localStorage.setItem('vf_license_v1', JSON.stringify(licenseState));
+  }
 
   let selectedChannel = 'TikTok Live';
   let selectedStatus = 'Apartado';
   let currentFilter = 'ALL';
-
-  function saveState() {
-    localStorage.setItem('vf_sales_v2', JSON.stringify(sales));
-    localStorage.setItem('vf_products_v2', JSON.stringify(quickProducts));
-  }
+  let currentCreditFilter = 'ALL';
 
   function showToast(msg) {
     const t = document.getElementById('toast');
     t.textContent = msg;
     t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2200);
+    setTimeout(() => t.classList.remove('show'), 2500);
   }
 
-  // Pill selectors
+  // ==========================================
+  // 2. SISTEMA DE PRUEBA GRATUITA (72H) Y LICENCIA
+  // ==========================================
+  function getAccessStatus() {
+    if (licenseState.licenseActive && licenseState.licenseCode) {
+      return { mode: 'LICENSED', canWrite: true, remainingMs: Infinity };
+    }
+    if (!licenseState.trialStartedAt) {
+      return { mode: 'NOT_STARTED', canWrite: true, remainingMs: TRIAL_DURATION_MS };
+    }
+    const elapsed = Date.now() - licenseState.trialStartedAt;
+    const remaining = TRIAL_DURATION_MS - elapsed;
+    if (remaining > 0) {
+      return { mode: 'TRIAL_ACTIVE', canWrite: true, remainingMs: remaining };
+    }
+    return { mode: 'TRIAL_EXPIRED', canWrite: false, remainingMs: 0 };
+  }
+
+  function startFreeTrial() {
+    if (licenseState.trialStartedAt) return;
+    licenseState.trialStartedAt = Date.now();
+    saveState();
+    showToast('¡Prueba gratuita de 72 horas iniciada!');
+    renderAll();
+  }
+
+  function requireWriteAccess() {
+    const status = getAccessStatus();
+    if (!status.canWrite) {
+      showToast('🔒 Prueba finalizada. Activa tu licencia para registrar o editar.');
+      renderTrialAndLicenseUI();
+      return false;
+    }
+    return true;
+  }
+
+  function formatRemaining72h(ms) {
+    const totalSecs = Math.max(0, Math.floor(ms / 1000));
+    const hrs = Math.floor(totalSecs / 3600);
+    const mins = Math.floor((totalSecs % 3600) / 60);
+    return `${hrs}h ${mins}m`;
+  }
+
+  function saveLicenseApiUrl() {
+    const url = document.getElementById('licenseApiUrlInput').value.trim();
+    licenseState.apiUrl = url;
+    saveState();
+    showToast(url ? 'URL de validación guardada' : 'URL limpiada');
+  }
+
+  async function validateLicense() {
+    const code = document.getElementById('licenseKeyInput').value.trim().toUpperCase();
+    if (!code) {
+      showToast('Ingresa un código de licencia');
+      return;
+    }
+
+    const apiUrl = (licenseState.apiUrl || '').trim();
+    if (!apiUrl) {
+      showToast('⚠️ No hay servidor de validación configurado por NOVARIS.');
+      alert(
+        'No se puede validar la licencia porque aún no se ha configurado la URL del servicio de validación de NOVARIS.\n\n' +
+        'Abre "Configurar servidor de validación NOVARIS (Apps Script)" debajo del campo de código e ingresa la URL web proporcionada.'
+      );
+      return;
+    }
+
+    const btn = document.getElementById('validateLicenseBtn');
+    btn.disabled = true;
+    btn.textContent = 'Validando...';
+
+    try {
+      // Obtener o generar identificador de instalación local (no envía ventas ni datos de clientas)
+      let deviceId = localStorage.getItem('vf_device_id');
+      if (!deviceId) {
+        deviceId = 'VF-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+        localStorage.setItem('vf_device_id', deviceId);
+      }
+
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'validate_license',
+          licenseCode: code,
+          deviceId: deviceId
+        })
+      });
+
+      const result = await response.json();
+
+      if (result && result.valid === true) {
+        licenseState.licenseActive = true;
+        licenseState.licenseCode = result.licenseCode || code;
+        licenseState.licenseType = result.licenseType || 'Permanente';
+        licenseState.activatedAt = result.activatedAt || new Date().toISOString();
+        licenseState.lastVerifiedAt = new Date().toISOString();
+        saveState();
+        showToast('✅ ¡Licencia activada con éxito!');
+        renderAll();
+      } else {
+        const reason = (result && result.message) ? result.message : 'Código de licencia inválido o inactivo.';
+        showToast('❌ ' + reason);
+      }
+    } catch (err) {
+      showToast('Error de conexión con el servidor de licencias.');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Activar';
+    }
+  }
+
+  function renderTrialAndLicenseUI() {
+    const status = getAccessStatus();
+    const badge = document.getElementById('licenseBadge');
+    const container = document.getElementById('trialBannerContainer');
+    const settingsArea = document.getElementById('licenseStatusArea');
+    const apiInput = document.getElementById('licenseApiUrlInput');
+
+    if (apiInput && document.activeElement !== apiInput) {
+      apiInput.value = licenseState.apiUrl || '';
+    }
+
+    if (status.mode === 'LICENSED') {
+      badge.textContent = '✅ Licencia Activa';
+      badge.className = 'badge-session licensed';
+      container.innerHTML = '';
+      settingsArea.innerHTML = `
+        <div style="background:var(--green-soft); border:1px solid #a7f3d0; border-radius:12px; padding:12px; font-size:13px; color:var(--green);">
+          <strong>✅ Licencia Permanente Activa</strong><br/>
+          Código: <strong>${licenseState.licenseCode}</strong><br/>
+          Tipo: ${licenseState.licenseType || 'Pago único · Acceso permanente'}<br/>
+          Activada: ${licenseState.activatedAt ? new Date(licenseState.activatedAt).toLocaleDateString('es-GT') : 'Confirmada'}
+        </div>
+      `;
+    } else if (status.mode === 'NOT_STARTED') {
+      badge.textContent = 'Prueba disponible';
+      badge.className = 'badge-session';
+      container.innerHTML = `
+        <div class="trial-box">
+          <div style="font-size:12px; line-height:1.4;">
+            <strong>🎁 Prueba gratuita de 72 horas</strong><br/>
+            <span style="color:var(--muted);">Activa tus 3 días de prueba cuando estés lista para empezar.</span>
+          </div>
+          <button type="button" class="btn-small" style="background:var(--accent); color:#fff; border:none; padding:9px 12px; white-space:nowrap;" onclick="startFreeTrial()">
+            INICIAR PRUEBA GRATUITA
+          </button>
+        </div>
+      `;
+      settingsArea.innerHTML = `
+        <div style="background:#f9fafb; border:1px solid var(--border); border-radius:12px; padding:12px; font-size:13px;">
+          <strong>Prueba gratuita de 72 horas disponible</strong>
+          <p style="margin:6px 0; color:var(--muted);">Aún no has iniciado tu contador de 72 horas. Al iniciarlo tendrás 3 días completos de acceso.</p>
+          <button type="button" class="btn-primary accent" onclick="startFreeTrial()">INICIAR PRUEBA GRATUITA</button>
+        </div>
+      `;
+    } else if (status.mode === 'TRIAL_ACTIVE') {
+      const hoursLeft = status.remainingMs / (1000 * 60 * 60);
+      const isAlmostOver = hoursLeft <= 12;
+      const timeStr = formatRemaining72h(status.remainingMs);
+
+      badge.textContent = `⏳ Prueba: ${timeStr}`;
+      badge.className = isAlmostOver ? 'badge-session trial-warn' : 'badge-session';
+
+      container.innerHTML = `
+        <div class="trial-box ${isAlmostOver ? 'warn' : ''}">
+          <div style="font-size:12px; line-height:1.4;">
+            <strong>${isAlmostOver ? '⚠️ ¡Queda poco tiempo de prueba!' : '⏳ Prueba gratuita activa'}</strong><br/>
+            <span style="color:var(--muted);">Tiempo restante: <strong>${timeStr}</strong> (de 72h).</span>
+          </div>
+          <button type="button" class="btn-small" onclick="switchView('settings', document.querySelectorAll('nav.bottom-nav button')[4])">Activar licencia</button>
+        </div>
+      `;
+
+      settingsArea.innerHTML = `
+        <div style="background:${isAlmostOver ? 'var(--amber-soft)' : 'var(--accent-soft)'}; border-radius:12px; padding:12px; font-size:13px;">
+          <strong>⏳ Prueba gratuita en curso</strong><br/>
+          Tiempo restante: <strong>${timeStr}</strong><br/>
+          <span style="color:var(--muted);">Licencia permanente: Q149 pago único (sin mensualidades, futuras actualizaciones incluidas).</span>
+        </div>
+      `;
+    } else {
+      // TRIAL_EXPIRED
+      badge.textContent = '🔒 Prueba finalizada';
+      badge.className = 'badge-session trial-expired';
+
+      container.innerHTML = `
+        <div class="trial-box locked">
+          <div style="font-size:13px; color:var(--red); font-weight:800; margin-bottom:4px;">
+            🔒 Tu prueba gratuita de 72 horas ha terminado
+          </div>
+          <div style="font-size:12px; color:var(--text); line-height:1.45; margin-bottom:8px;">
+            Tus ventas, créditos, historial y exportaciones siguen disponibles para consulta y descarga, pero el registro y edición están bloqueados. Adquiere tu licencia permanente (Q149 pago único) para recuperar el acceso completo.
+          </div>
+          <button type="button" class="btn-primary" style="background:var(--red); padding:10px; font-size:13px;" onclick="switchView('settings', document.querySelectorAll('nav.bottom-nav button')[4])">
+            Ingresar código de licencia
+          </button>
+        </div>
+      `;
+
+      settingsArea.innerHTML = `
+        <div style="background:var(--red-soft); border:1px solid #fecaca; border-radius:12px; padding:12px; font-size:13px; color:var(--red);">
+          <strong>🔒 Período de prueba finalizado</strong>
+          <p style="margin:6px 0; color:var(--text);">
+            Tus datos comerciales están intactos y puedes seguir consultándolos o exportándolos en Excel/JSON. Para volver a registrar ventas, créditos y abonos, activa tu licencia permanente (Q149 pago único, sin mensualidades).
+          </p>
+        </div>
+      `;
+    }
+  }
+
+  // ==========================================
+  // 3. UTILIDADES DE FECHAS (SIN DESFASE HORARIO)
+  // ==========================================
+  function getTodayLocalISO() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function parseLocalDate(isoStr) {
+    if (!isoStr) return new Date();
+    const parts = isoStr.split('-').map(Number);
+    return new Date(parts[0], parts[1] - 1, parts[2], 0, 0, 0, 0);
+  }
+
+  function diffDaysFromToday(dueIso) {
+    const today = parseLocalDate(getTodayLocalISO());
+    const due = parseLocalDate(dueIso);
+    return Math.round((due - today) / (1000 * 60 * 60 * 24));
+  }
+
+  function formatFriendlyDate(isoStr) {
+    if (!isoStr) return '';
+    const d = parseLocalDate(isoStr);
+    return d.toLocaleDateString('es-GT', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+
+  // ==========================================
+  // 4. FUNCIONALIDAD ORIGINAL DE VENTAS Y PEDIDOS
+  // ==========================================
   document.querySelectorAll('#channelGroup .pill-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('#channelGroup .pill-btn').forEach(b => b.classList.remove('active'));
@@ -689,6 +1480,8 @@
   }
 
   function addSale() {
+    if (!requireWriteAccess()) return;
+
     const client = document.getElementById('clientInput').value.trim() || 'Clienta sin nombre';
     const product = document.getElementById('productInput').value.trim() || 'Artículo';
     const qty = Math.max(1, parseInt(document.getElementById('qtyInput').value) || 1);
@@ -745,6 +1538,7 @@
   }
 
   function cycleStatus(id) {
+    if (!requireWriteAccess()) return;
     const s = sales.find(item => item.id === id);
     if (!s) return;
     const order = ['Apartado', 'Pagado', 'Enviado'];
@@ -761,6 +1555,7 @@
   }
 
   function releaseSale(id) {
+    if (!requireWriteAccess()) return;
     const s = sales.find(item => item.id === id);
     if (!s) return;
     if (confirm(`¿Liberar el apartado de ${s.client} (${s.product}) y sacarlo de la lista?`)) {
@@ -784,11 +1579,305 @@
     });
   }
 
+  // ==========================================
+  // 5. MÓDULO DE CRÉDITOS Y ABONOS PARCIALES
+  // ==========================================
+  document.querySelectorAll('#creditFilterBar .filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('#creditFilterBar .filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentCreditFilter = chip.dataset.cfilter;
+      renderCredits();
+    });
+  });
+
+  function toggleCreditForm() {
+    const box = document.getElementById('creditFormBox');
+    const isHidden = box.style.display === 'none';
+    box.style.display = isHidden ? 'block' : 'none';
+    if (isHidden) {
+      const today = getTodayLocalISO();
+      if (!document.getElementById('crSaleDateInput').value) {
+        document.getElementById('crSaleDateInput').value = today;
+      }
+      if (!document.getElementById('crDueDateInput').value) {
+        const nextWeek = new Date();
+        nextWeek.setDate(nextWeek.getDate() + 7);
+        const y = nextWeek.getFullYear();
+        const m = String(nextWeek.getMonth() + 1).padStart(2, '0');
+        const d = String(nextWeek.getDate()).padStart(2, '0');
+        document.getElementById('crDueDateInput').value = `${y}-${m}-${d}`;
+      }
+    }
+  }
+
+  function calculateCreditTotals(credit) {
+    const paidAmount = (credit.payments || []).reduce((sum, p) => sum + Number(p.amount || 0), 0);
+    const balance = Math.max(0, Number((credit.totalAmount - paidAmount).toFixed(2)));
+    const diffDays = diffDaysFromToday(credit.dueDate);
+
+    let computedStatus = 'Pendiente';
+    if (balance <= 0) {
+      computedStatus = 'Pagado';
+    } else if (diffDays < 0) {
+      computedStatus = 'Vencido';
+    } else if (paidAmount > 0) {
+      computedStatus = 'Abono parcial';
+    } else {
+      computedStatus = 'Pendiente';
+    }
+
+    return {
+      paidAmount: Number(paidAmount.toFixed(2)),
+      balance,
+      diffDays,
+      status: computedStatus
+    };
+  }
+
+  function addCredit() {
+    if (!requireWriteAccess()) return;
+
+    const client = document.getElementById('crClientInput').value.trim();
+    const product = document.getElementById('crProductInput').value.trim();
+    const qty = Math.max(1, parseInt(document.getElementById('crQtyInput').value) || 1);
+    const totalAmount = parseFloat(document.getElementById('crAmountInput').value);
+    const initialPay = parseFloat(document.getElementById('crInitialPayInput').value) || 0;
+    const saleDate = document.getElementById('crSaleDateInput').value;
+    const dueDate = document.getElementById('crDueDateInput').value;
+    const notes = document.getElementById('crNotesInput').value.trim();
+
+    if (!client) {
+      showToast('Ingresa el nombre de la clienta');
+      return;
+    }
+    if (!product) {
+      showToast('Ingresa el producto vendido');
+      return;
+    }
+    if (isNaN(totalAmount) || totalAmount <= 0) {
+      showToast('Ingresa un monto total válido en Q');
+      return;
+    }
+    if (initialPay < 0 || initialPay > totalAmount) {
+      showToast('El abono inicial no puede superar el total del crédito');
+      return;
+    }
+    if (!saleDate || !dueDate) {
+      showToast('Selecciona la fecha de venta y la fecha de pago');
+      return;
+    }
+
+    const now = Date.now();
+    const initialPayments = [];
+    if (initialPay > 0) {
+      initialPayments.push({
+        id: now + 1,
+        amount: initialPay,
+        date: saleDate,
+        note: 'Abono inicial al registrar crédito',
+        createdAt: now
+      });
+    }
+
+    const newCredit = {
+      id: now,
+      client,
+      product,
+      qty,
+      totalAmount,
+      saleDate,
+      dueDate,
+      notes,
+      payments: initialPayments,
+      createdAt: now
+    };
+
+    credits.unshift(newCredit);
+    saveState();
+
+    document.getElementById('crClientInput').value = '';
+    document.getElementById('crProductInput').value = '';
+    document.getElementById('crQtyInput').value = '1';
+    document.getElementById('crAmountInput').value = '';
+    document.getElementById('crInitialPayInput').value = '';
+    document.getElementById('crNotesInput').value = '';
+    document.getElementById('creditFormBox').style.display = 'none';
+
+    showToast(`Crédito guardado: ${client} · Q${totalAmount}`);
+    renderAll();
+  }
+
+  function openCreditModal(creditId) {
+    const credit = credits.find(c => c.id === creditId);
+    if (!credit) return;
+
+    const info = calculateCreditTotals(credit);
+    const canWrite = getAccessStatus().canWrite;
+
+    document.getElementById('modalCreditTitle').textContent = `Crédito · ${credit.client}`;
+
+    const paymentsHTML = (credit.payments && credit.payments.length > 0)
+      ? credit.payments.map(p => `
+          <div class="payment-history-item">
+            <div>
+              <strong>Q${p.amount}</strong> · <span style="color:var(--muted);">${formatFriendlyDate(p.date)}</span>
+              ${p.note ? `<div style="font-size:11px; color:var(--muted);">${p.note}</div>` : ''}
+            </div>
+            <span style="font-size:11px; color:var(--green); font-weight:700;">Abono</span>
+          </div>
+        `).join('')
+      : `<div style="font-size:13px; color:var(--muted); padding:8px 0;">Aún no hay abonos registrados.</div>`;
+
+    const addPaymentFormHTML = (info.balance > 0 && canWrite) ? `
+      <div style="background:#f9fafb; border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:14px;">
+        <span class="section-label">Registrar nuevo abono</span>
+        <div class="row">
+          <div class="col">
+            <label class="field-label">Monto recibido (Máx Q${info.balance}) *</label>
+            <input type="number" id="abonoAmountInput" max="${info.balance}" placeholder="Ej. 200" inputmode="decimal" />
+          </div>
+          <div class="col">
+            <label class="field-label">Fecha del abono *</label>
+            <input type="date" id="abonoDateInput" value="${getTodayLocalISO()}" />
+          </div>
+        </div>
+        <div class="row" style="margin-bottom:8px;">
+          <div class="col">
+            <label class="field-label">Observación (opcional)</label>
+            <input type="text" id="abonoNoteInput" placeholder="Ej. Transferencia Banrural..." />
+          </div>
+        </div>
+        <button type="button" class="btn-primary green" onclick="registerCreditPayment(${credit.id})">Guardar abono</button>
+      </div>
+    ` : (info.balance <= 0
+      ? `<div class="insight-box insight-up">✅ Este crédito ya está completamente pagado.</div>`
+      : `<div class="insight-box insight-down">🔒 Activa tu licencia para registrar nuevos abonos.</div>`);
+
+    document.getElementById('modalCreditBody').innerHTML = `
+      <div class="order-detail" style="margin-bottom:10px;">
+        <strong>Producto:</strong> ${credit.qty}x ${credit.product}<br/>
+        <strong>Fecha de venta:</strong> ${formatFriendlyDate(credit.saleDate)} · <strong>Pago acordado:</strong> ${formatFriendlyDate(credit.dueDate)}<br/>
+        ${credit.notes ? `<strong>Nota:</strong> ${credit.notes}<br/>` : ''}
+      </div>
+
+      <div class="credit-progress">
+        <div><span>Total crédito</span><strong>Q${credit.totalAmount}</strong></div>
+        <div><span>Abonado</span><strong style="color:var(--green);">Q${info.paidAmount}</strong></div>
+        <div><span>Saldo pendiente</span><strong style="color:${info.balance > 0 ? 'var(--red)' : 'var(--green)'};">Q${info.balance}</strong></div>
+      </div>
+
+      ${addPaymentFormHTML}
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="section-label" style="margin:0;">Historial de abonos (${credit.payments.length})</span>
+        ${info.balance > 0 ? `<button type="button" class="btn-small" onclick="copyCreditReminder(${credit.id})">💬 Copiar recordatorio</button>` : ''}
+      </div>
+      ${paymentsHTML}
+    `;
+
+    document.getElementById('creditModal').classList.add('open');
+  }
+
+  function closeCreditModal() {
+    document.getElementById('creditModal').classList.remove('open');
+  }
+
+  function registerCreditPayment(creditId) {
+    if (!requireWriteAccess()) return;
+    const credit = credits.find(c => c.id === creditId);
+    if (!credit) return;
+
+    const info = calculateCreditTotals(credit);
+    const amount = parseFloat(document.getElementById('abonoAmountInput').value);
+    const date = document.getElementById('abonoDateInput').value;
+    const note = document.getElementById('abonoNoteInput').value.trim();
+
+    if (isNaN(amount) || amount <= 0) {
+      showToast('Ingresa un monto de abono válido');
+      return;
+    }
+    if (amount > info.balance) {
+      showToast(`El abono no puede ser mayor al saldo pendiente (Q${info.balance})`);
+      return;
+    }
+    if (!date) {
+      showToast('Selecciona la fecha del abono');
+      return;
+    }
+
+    credit.payments.push({
+      id: Date.now(),
+      amount: Number(amount.toFixed(2)),
+      date,
+      note,
+      createdAt: Date.now()
+    });
+
+    saveState();
+    const updated = calculateCreditTotals(credit);
+    showToast(updated.balance === 0 ? '🎉 ¡Crédito liquidado!' : `Abono registrado · Saldo: Q${updated.balance}`);
+    renderAll();
+    openCreditModal(creditId);
+  }
+
+  function buildCreditReminderMessage(credit) {
+    const info = calculateCreditTotals(credit);
+    let datePhrase = '';
+    if (info.diffDays === 0) {
+      datePhrase = 'La fecha acordada de pago es hoy.';
+    } else if (info.diffDays < 0) {
+      const daysOver = Math.abs(info.diffDays);
+      datePhrase = `La fecha acordada de pago fue el ${formatFriendlyDate(credit.dueDate)} (hace ${daysOver} día${daysOver > 1 ? 's' : ''}).`;
+    } else {
+      datePhrase = `La fecha acordada de pago es el ${formatFriendlyDate(credit.dueDate)}.`;
+    }
+
+    return `¡Hola, ${credit.client}! 😊 Te escribo para recordarte que tienes un saldo pendiente de Q${info.balance} correspondiente a tu compra (${credit.qty}x ${credit.product}). ${datePhrase} ¡Muchas gracias!`;
+  }
+
+  function copyCreditReminder(creditId) {
+    const credit = credits.find(c => c.id === creditId);
+    if (!credit) return;
+    const msg = buildCreditReminderMessage(credit);
+
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast('Recordatorio copiado para WhatsApp');
+    }).catch(() => {
+      alert(msg);
+    });
+  }
+
+  function deleteCredit(creditId) {
+    if (!requireWriteAccess()) return;
+    const credit = credits.find(c => c.id === creditId);
+    if (!credit) return;
+    if (confirm(`¿Eliminar el registro de crédito de ${credit.client} (${credit.product})?`)) {
+      credits = credits.filter(c => c.id !== creditId);
+      saveState();
+      renderAll();
+      showToast('Crédito eliminado');
+    }
+  }
+
+  function goToCreditFilter(filterKey) {
+    currentCreditFilter = filterKey;
+    document.querySelectorAll('#creditFilterBar .filter-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.cfilter === filterKey);
+    });
+    const creditsBtn = document.querySelectorAll('nav.bottom-nav button')[2];
+    switchView('credits', creditsBtn);
+  }
+
+  // ==========================================
+  // 6. RENDERIZADO DE KPIs, ALERTAS Y LISTADOS
+  // ==========================================
   function renderKPIs() {
     let total = 0, paid = 0, pending = 0;
     let tt = 0, wa = 0, fb = 0;
     let expiredCount = 0;
 
+    // 1. Ventas regulares / apartados
     sales.forEach(s => {
       total += s.total;
       if (s.status === 'Apartado') {
@@ -804,12 +1893,52 @@
       if (s.channel === 'Facebook') fb += s.total;
     });
 
+    // 2. Créditos: cuentan como venta al entregarse; solo los abonos cuentan como cobrado real
+    let crTodayCount = 0, crTodayAmount = 0;
+    let crOverdueCount = 0, crOverdueAmount = 0;
+    let crUpcomingCount = 0;
+    let crTotalBalance = 0;
+
+    credits.forEach(c => {
+      const info = calculateCreditTotals(c);
+      total += c.totalAmount;
+      paid += info.paidAmount;
+      pending += info.balance;
+
+      if (info.balance > 0) {
+        crTotalBalance += info.balance;
+        if (info.diffDays === 0) {
+          crTodayCount++;
+          crTodayAmount += info.balance;
+        } else if (info.diffDays < 0) {
+          crOverdueCount++;
+          crOverdueAmount += info.balance;
+        } else if (info.diffDays > 0 && info.diffDays <= 3) {
+          crUpcomingCount++;
+        }
+      }
+    });
+
     document.getElementById('kpiTotal').textContent = `Q${total}`;
     document.getElementById('kpiPaid').textContent = `Q${paid}`;
     document.getElementById('kpiPending').textContent = `Q${pending}`;
     document.getElementById('chTikTok').textContent = `Q${tt}`;
     document.getElementById('chWhatsApp').textContent = `Q${wa}`;
     document.getElementById('chFacebook').textContent = `Q${fb}`;
+
+    // Alertas de créditos en pantalla principal
+    const alertCard = document.getElementById('creditAlertCard');
+    if (credits.length > 0 && (crTotalBalance > 0 || crTodayCount > 0 || crOverdueCount > 0)) {
+      alertCard.style.display = 'block';
+      document.getElementById('caTodayCount').textContent = crTodayCount;
+      document.getElementById('caTodayAmount').textContent = `Q${crTodayAmount}`;
+      document.getElementById('caOverdueCount').textContent = crOverdueCount;
+      document.getElementById('caOverdueAmount').textContent = `Q${crOverdueAmount}`;
+      document.getElementById('caUpcomingCount').textContent = `${crUpcomingCount} crédito${crUpcomingCount === 1 ? '' : 's'}`;
+      document.getElementById('caTotalPending').textContent = `Q${crTotalBalance}`;
+    } else {
+      alertCard.style.display = 'none';
+    }
 
     const banner = document.getElementById('expiredBanner');
     if (expiredCount > 0) {
@@ -820,8 +1949,11 @@
       banner.classList.remove('show');
     }
 
-    // Update datalist
-    const uniqueClients = [...new Set(sales.map(s => s.client))];
+    // Datalist unificado de clientas (ventas + créditos)
+    const uniqueClients = [...new Set([
+      ...sales.map(s => s.client),
+      ...credits.map(c => c.client)
+    ])];
     document.getElementById('clientsList').innerHTML = uniqueClients
       .map(c => `<option value="${c}">`).join('');
   }
@@ -871,7 +2003,7 @@
           <div class="order-actions">
             <button class="status-pill ${stClass}" onclick="cycleStatus(${s.id})">${s.status} ↻</button>
             <div style="display:flex; gap:6px;">
-              <button class="btn-small" onclick="copyClientMessage('${s.client.replace(/'/g, "\'")}')">📋 Copiar cobro</button>
+              <button class="btn-small" onclick="copyClientMessage('${s.client.replace(/'/g, "\\'")}')">📋 Copiar cobro</button>
               <button class="btn-small" style="color:var(--red);" onclick="releaseSale(${s.id})">✕</button>
             </div>
           </div>
@@ -880,10 +2012,239 @@
     }).join('');
   }
 
+  function renderCredits() {
+    let totalFiado = 0, totalAbonado = 0, totalSaldo = 0;
+    credits.forEach(c => {
+      const info = calculateCreditTotals(c);
+      totalFiado += c.totalAmount;
+      totalAbonado += info.paidAmount;
+      totalSaldo += info.balance;
+    });
+
+    document.getElementById('crKpiTotal').textContent = `Q${totalFiado}`;
+    document.getElementById('crKpiPaid').textContent = `Q${totalAbonado}`;
+    document.getElementById('crKpiBalance').textContent = `Q${totalSaldo}`;
+
+    const search = (document.getElementById('creditSearchInput')?.value || '').trim().toLowerCase();
+    const container = document.getElementById('creditsList');
+
+    const filtered = credits.filter(c => {
+      const info = calculateCreditTotals(c);
+      if (search) {
+        const matchClient = c.client.toLowerCase().includes(search);
+        const matchProd = c.product.toLowerCase().includes(search);
+        if (!matchClient && !matchProd) return false;
+      }
+
+      if (currentCreditFilter === 'ALL') return true;
+      if (currentCreditFilter === 'OPEN') return info.balance > 0;
+      if (currentCreditFilter === 'TODAY') return info.balance > 0 && info.diffDays === 0;
+      if (currentCreditFilter === 'UPCOMING') return info.balance > 0 && info.diffDays > 0 && info.diffDays <= 3;
+      return info.status === currentCreditFilter;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = `<div class="card" style="text-align:center; color:var(--muted);">No hay créditos registrados con este filtro.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(c => {
+      const info = calculateCreditTotals(c);
+      let badgeClass = 'st-pendiente';
+      if (info.status === 'Abono parcial') badgeClass = 'st-parcial';
+      if (info.status === 'Pagado') badgeClass = 'st-pagado';
+      if (info.status === 'Vencido') badgeClass = 'st-vencido';
+
+      const isDueToday = info.balance > 0 && info.diffDays === 0;
+      const isOverdue = info.status === 'Vencido';
+
+      let dueBadgeText = `Pago: ${formatFriendlyDate(c.dueDate)}`;
+      if (isDueToday) dueBadgeText = `📅 Vence HOY (${formatFriendlyDate(c.dueDate)})`;
+      else if (isOverdue) dueBadgeText = `🚨 Venció el ${formatFriendlyDate(c.dueDate)}`;
+
+      return `
+        <div class="order-card ${isOverdue ? 'expired' : (isDueToday ? 'due-today-card' : '')}">
+          <div class="order-top">
+            <div>
+              <span class="client-name">${c.client}</span>
+              <span class="status-pill ${badgeClass}" style="margin-left:5px;">${info.status}</span>
+            </div>
+            <strong style="font-size:16px;">Q${c.totalAmount}</strong>
+          </div>
+          <div class="order-detail">
+            ${c.qty}x ${c.product} · Venta: ${formatFriendlyDate(c.saleDate)}<br/>
+            <strong style="color:${isOverdue ? 'var(--red)' : (isDueToday ? 'var(--amber)' : 'var(--text)')};">${dueBadgeText}</strong>
+            ${c.notes ? `<br/><em>Nota: ${c.notes}</em>` : ''}
+          </div>
+          <div class="credit-progress">
+            <div><span>Total</span><strong>Q${c.totalAmount}</strong></div>
+            <div><span>Abonado</span><strong style="color:var(--green);">Q${info.paidAmount}</strong></div>
+            <div><span>Pendiente</span><strong style="color:${info.balance > 0 ? 'var(--red)' : 'var(--green)'};">Q${info.balance}</strong></div>
+          </div>
+          <div class="order-actions">
+            <button class="btn-small" style="background:var(--accent-soft); color:var(--accent); border-color:#bfdbfe;" onclick="openCreditModal(${c.id})">
+              💰 ${info.balance > 0 ? 'Abonar / Ver' : 'Ver historial'}
+            </button>
+            <div style="display:flex; gap:6px;">
+              ${info.balance > 0 ? `<button class="btn-small" onclick="copyCreditReminder(${c.id})">💬 Recordatorio</button>` : ''}
+              <button class="btn-small" style="color:var(--red);" onclick="deleteCredit(${c.id})">✕</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  // ==========================================
+  // 7. MÓDULO: RESUMEN SEMANAL (LUNES A DOMINGO)
+  // ==========================================
+  function getWeekBounds(weeksAgo = 0) {
+    const now = new Date();
+    const dayOfWeek = now.getDay(); // 0 = Dom, 1 = Lun ... 6 = Sab
+    const diffToMonday = (dayOfWeek === 0 ? -6 : 1 - dayOfWeek) - (weeksAgo * 7);
+
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday, 0, 0, 0, 0);
+    const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6, 23, 59, 59, 999);
+    return { start, end };
+  }
+
+  function computeWeekStats(bounds) {
+    let totalSold = 0;
+    let ordersCount = 0;
+    let cashCollected = 0;
+    let pendingAmount = 0;
+    let creditsCount = 0;
+    let creditsTotal = 0;
+    const productUnits = {};
+
+    // 1. Ventas directas y apartados creados en la semana
+    sales.forEach(s => {
+      const dt = new Date(s.createdAt);
+      if (dt >= bounds.start && dt <= bounds.end) {
+        totalSold += s.total;
+        ordersCount++;
+        if (s.status === 'Apartado') {
+          pendingAmount += s.total;
+        } else {
+          cashCollected += s.total;
+        }
+        const key = s.product.trim();
+        productUnits[key] = (productUnits[key] || 0) + Number(s.qty || 1);
+      }
+    });
+
+    // 2. Créditos otorgados en la semana (cuentan en total vendido y pendiente, NO duplican ventas al abonarse)
+    credits.forEach(c => {
+      const saleDt = parseLocalDate(c.saleDate);
+      if (saleDt >= bounds.start && saleDt <= bounds.end) {
+        totalSold += c.totalAmount;
+        ordersCount++;
+        creditsCount++;
+        creditsTotal += c.totalAmount;
+
+        const info = calculateCreditTotals(c);
+        pendingAmount += info.balance;
+
+        const key = c.product.trim();
+        productUnits[key] = (productUnits[key] || 0) + Number(c.qty || 1);
+      }
+
+      // 3. Abonos recibidos dentro de esta semana cuentan como dinero efectivamente cobrado
+      (c.payments || []).forEach(p => {
+        const payDt = parseLocalDate(p.date);
+        if (payDt >= bounds.start && payDt <= bounds.end) {
+          cashCollected += Number(p.amount || 0);
+        }
+      });
+    });
+
+    const topProducts = Object.entries(productUnits)
+      .map(([name, units]) => ({ name, units }))
+      .sort((a, b) => b.units - a.units)
+      .slice(0, 5);
+
+    return {
+      totalSold: Number(totalSold.toFixed(2)),
+      ordersCount,
+      cashCollected: Number(cashCollected.toFixed(2)),
+      pendingAmount: Number(pendingAmount.toFixed(2)),
+      creditsCount,
+      creditsTotal: Number(creditsTotal.toFixed(2)),
+      topProducts
+    };
+  }
+
+  function renderWeeklySummary() {
+    const weeksAgo = parseInt(document.getElementById('weekSelector')?.value || '0', 10);
+    const currentBounds = getWeekBounds(weeksAgo);
+    const prevBounds = getWeekBounds(weeksAgo + 1);
+
+    const fmt = d => d.toLocaleDateString('es-GT', { day: '2-digit', month: 'short' });
+    document.getElementById('weeklyRangeLabel').textContent =
+      `Del lunes ${fmt(currentBounds.start)} al domingo ${fmt(currentBounds.end)}`;
+
+    const curr = computeWeekStats(currentBounds);
+    const prev = computeWeekStats(prevBounds);
+
+    document.getElementById('wkTotalSold').textContent = `Q${curr.totalSold}`;
+    document.getElementById('wkOrdersCount').textContent = `${curr.ordersCount} pedido${curr.ordersCount === 1 ? '' : 's'} registrado${curr.ordersCount === 1 ? '' : 's'}`;
+    document.getElementById('wkCashCollected').textContent = `Q${curr.cashCollected}`;
+    document.getElementById('wkPendingAmount').textContent = `Q${curr.pendingAmount}`;
+    document.getElementById('wkCreditsCount').textContent = curr.creditsCount;
+    document.getElementById('wkCreditsTotal').textContent = `Q${curr.creditsTotal} en créditos`;
+    document.getElementById('wkPrevSold').textContent = `Q${prev.totalSold}`;
+
+    const diff = Number((curr.totalSold - prev.totalSold).toFixed(2));
+    const insightBox = document.getElementById('weeklyInsightBox');
+    const diffLabel = document.getElementById('wkDiffLabel');
+
+    if (prev.totalSold === 0 && curr.totalSold === 0) {
+      diffLabel.textContent = 'Sin datos suficientes';
+      insightBox.className = 'insight-box insight-neutral';
+      insightBox.textContent = 'Aún no hay suficientes ventas registradas en estas dos semanas para comparar resultados.';
+    } else if (prev.totalSold === 0 && curr.totalSold > 0) {
+      diffLabel.textContent = `+Q${curr.totalSold} (Semana anterior sin ventas)`;
+      insightBox.className = 'insight-box insight-up';
+      insightBox.textContent = `¡Excelente inicio! Registraste Q${curr.totalSold} en ventas esta semana (la semana anterior no tuvo registros).`;
+    } else {
+      const pct = Math.round((diff / prev.totalSold) * 100);
+      if (diff > 0) {
+        diffLabel.textContent = `+Q${diff} (+${pct}%)`;
+        insightBox.className = 'insight-box insight-up';
+        insightBox.textContent = `🚀 ¡Tus ventas aumentaron un ${pct}% (+Q${diff}) respecto a la semana anterior!`;
+      } else if (diff < 0) {
+        const absDiff = Math.abs(diff);
+        const absPct = Math.abs(pct);
+        diffLabel.textContent = `-Q${absDiff} (-${absPct}%)`;
+        insightBox.className = 'insight-box insight-down';
+        insightBox.textContent = `📉 Esta semana tus ventas disminuyeron Q${absDiff} (${absPct}%) respecto a la semana pasada.`;
+      } else {
+        diffLabel.textContent = 'Q0 (0%)';
+        insightBox.className = 'insight-box insight-neutral';
+        insightBox.textContent = '⚖️ Tus ventas se mantuvieron exactamente iguales (Q' + curr.totalSold + ') respecto a la semana anterior.';
+      }
+    }
+
+    const topContainer = document.getElementById('wkTopProducts');
+    if (curr.topProducts.length === 0) {
+      topContainer.innerHTML = `<div style="font-size:13px; color:var(--muted);">No hay productos vendidos en este período.</div>`;
+    } else {
+      topContainer.innerHTML = curr.topProducts.map((p, i) => `
+        <div class="top-prod-row">
+          <span><strong>#${i + 1}</strong> ${p.name}</span>
+          <strong>${p.units} ud${p.units === 1 ? '' : 's'}.</strong>
+        </div>
+      `).join('');
+    }
+  }
+
+  // ==========================================
+  // 8. CATÁLOGO Y EXPORTACIÓN / RESPALDO
+  // ==========================================
   function renderProducts() {
     const qContainer = document.getElementById('quickProducts');
     qContainer.innerHTML = quickProducts.map(p => `
-      <button type="button" class="chip" onclick="selectQuickProd('${p.name.replace(/'/g, "\'")}', ${p.price})">
+      <button type="button" class="chip" onclick="selectQuickProd('${p.name.replace(/'/g, "\\'")}', ${p.price})">
         ${p.name} · Q${p.price}
       </button>
     `).join('');
@@ -900,6 +2261,7 @@
   }
 
   function addQuickProduct() {
+    if (!requireWriteAccess()) return;
     const name = document.getElementById('newProdName').value.trim();
     const price = parseFloat(document.getElementById('newProdPrice').value);
     if (!name || isNaN(price) || price <= 0) {
@@ -915,6 +2277,7 @@
   }
 
   function removeQuickProd(idx) {
+    if (!requireWriteAccess()) return;
     quickProducts.splice(idx, 1);
     saveState();
     renderProducts();
@@ -938,16 +2301,58 @@
       s.status
     ]);
     const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
-    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    downloadFile('\uFEFF' + csv, `VendeFacil_Ventas_${getTodayLocalISO()}.csv`, 'text/csv;charset=utf-8;');
+  }
+
+  function exportCreditsCSV() {
+    if (credits.length === 0) {
+      showToast('No hay créditos para exportar');
+      return;
+    }
+    const headers = ['Clienta', 'Producto', 'Cantidad', 'Monto_Total_Q', 'Abonado_Q', 'Saldo_Pendiente_Q', 'Fecha_Venta', 'Fecha_Pago_Acordada', 'Estado', 'Observaciones'];
+    const rows = credits.map(c => {
+      const info = calculateCreditTotals(c);
+      return [
+        `"${c.client.replace(/"/g, '""')}"`,
+        `"${c.product.replace(/"/g, '""')}"`,
+        c.qty,
+        c.totalAmount,
+        info.paidAmount,
+        info.balance,
+        c.saleDate,
+        c.dueDate,
+        info.status,
+        `"${(c.notes || '').replace(/"/g, '""')}"`
+      ];
+    });
+    const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+    downloadFile('\uFEFF' + csv, `VendeFacil_Creditos_${getTodayLocalISO()}.csv`, 'text/csv;charset=utf-8;');
+  }
+
+  function exportFullBackup() {
+    const backup = {
+      app: 'VendeFácil - NOVARIS',
+      exportedAt: new Date().toISOString(),
+      sales,
+      credits,
+      quickProducts
+    };
+    downloadFile(JSON.stringify(backup, null, 2), `VendeFacil_Respaldo_${getTodayLocalISO()}.json`, 'application/json');
+    showToast('Respaldo integral descargado');
+  }
+
+  function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `VendeFacil_${new Date().toISOString().slice(0,10)}.csv`;
+    a.download = filename;
     a.click();
     URL.revokeObjectURL(url);
   }
 
   function clearAllSales() {
+    if (!requireWriteAccess()) return;
     if (confirm('¿Seguro que quieres borrar todas las ventas guardadas? Descarga el Excel primero si quieres respaldo.')) {
       sales = [];
       saveState();
@@ -957,20 +2362,26 @@
   }
 
   function renderAll() {
+    renderTrialAndLicenseUI();
     renderKPIs();
     renderOrders();
+    renderCredits();
+    renderWeeklySummary();
     renderProducts();
   }
 
-  // Actualizar relojes cada minuto
+  // Inicializar de forma segura sin perder datos previos
+  initStorageSafe();
+  renderAll();
+
+  // Actualizar contadores (apartados 24h y prueba gratuita 72h) cada minuto
   setInterval(() => {
+    renderTrialAndLicenseUI();
     renderKPIs();
     if (document.getElementById('view-orders').classList.contains('active')) {
       renderOrders();
     }
   }, 60000);
-
-  renderAll();
 </script>
 </body>
 </html>
